@@ -1,0 +1,65 @@
+{
+  "result": "PASS",
+  "checks": [
+    {
+      "check": "json-parse",
+      "files": 26,
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "yaml-shape",
+      "file": "environment/resources.yaml",
+      "ok": true,
+      "problems": [
+        "pyyaml absent: structural check only (not a failure)"
+      ],
+      "note": "yaml scan is structural without pyyaml"
+    },
+    {
+      "check": "skill-frontmatter",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "markdown-links",
+      "files": 41,
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "install-package-size",
+      "dir": "skills/",
+      "files": 45,
+      "total_bytes": 260134,
+      "largest": {
+        "path": "scripts/polishlib.py",
+        "bytes": 34996
+      },
+      "limits": {
+        "files": 50,
+        "file_bytes": 512000,
+        "total_bytes": 2097152
+      },
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "arm-manifest-paths",
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "trace-format",
+      "rows": 26,
+      "ok": true,
+      "problems": []
+    },
+    {
+      "check": "text-hygiene",
+      "ok": true,
+      "problems": []
+    }
+  ],
+  "failures": 0
+}

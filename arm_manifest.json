@@ -53,6 +53,12 @@
         "path": "results/skill_manifest.json",
         "type": "data",
         "format": "json"
+      },
+      {
+        "id": "format-report",
+        "path": "results/format-check.json",
+        "type": "data",
+        "format": "json"
       }
     ]
   },

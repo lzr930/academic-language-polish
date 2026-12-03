@@ -19,7 +19,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 8680
+      "bytes": 9312
     },
     {
       "path": "SKILL.md",
@@ -31,7 +31,7 @@
     },
     {
       "path": "arm_manifest.json",
-      "bytes": 2127
+      "bytes": 2269
     },
     {
       "path": "characterization.json",
@@ -146,8 +146,12 @@
       "bytes": 7527
     },
     {
+      "path": "src/format_check.py",
+      "bytes": 9088
+    },
+    {
       "path": "src/reproduce.py",
-      "bytes": 4994
+      "bytes": 5577
     },
     {
       "path": "tests/README.md",
@@ -219,11 +223,11 @@
     }
   ],
   "counts": {
-    "files": 53,
+    "files": 54,
     "references": 9,
     "scripts": 8,
     "tests": 17,
-    "bytes": 275522
+    "bytes": 285967
   },
   "validation": {
     "command": "python3 src/reproduce.py",

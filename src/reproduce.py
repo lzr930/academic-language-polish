@@ -35,6 +35,7 @@ REQUIRED = [
     "scripts/selfcheck.py",
     "assets/glossary-seed.json",
     "tests/run_tests.py",
+    "src/format_check.py",
 ]
 
 
@@ -118,6 +119,21 @@ def main():
         lines.append("test exit code: %d" % proc.returncode)
         if proc.returncode != 0:
             problems.append("tests")
+
+        lines.append("running format gate ...")
+        fmt = subprocess.run(
+            [sys.executable, os.path.join(ROOT, "src", "format_check.py")],
+            cwd=ROOT,
+            capture_output=True,
+            text=True,
+            encoding="utf-8",
+            timeout=300,
+        )
+        fmt_out = (fmt.stdout or "") + (fmt.stderr or "")
+        lines.extend("  " + ln for ln in fmt_out.splitlines())
+        lines.append("format gate exit code: %d" % fmt.returncode)
+        if fmt.returncode != 0:
+            problems.append("format")
     else:
         lines.append("skipped tests because the package is incomplete")
 

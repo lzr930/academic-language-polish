@@ -68,8 +68,10 @@ tests/
   compare_conditions.py           # 模拟基线 vs Skill 的对照实验
   README.md
 src/reproduce.py                  # 唯一入口：校验包结构 + 跑回归，PASS 才 exit 0
+src/format_check.py               # 格式门：JSON/YAML/frontmatter/链接/包体积/编码
 results/
   run.log                         # 上一次 src/reproduce.py 的输出
+  format-check.json               # 格式门逐项结果（可复算）
   skill_manifest.json             # 机器可读的文件清单与规模（跑出来的，非手写）
 trace/trace.jsonl                 # 编写与验证过程的可追溯记录
 skills/                           # 可安装副本（与根目录 Skill 同内容）
@@ -87,8 +89,18 @@ Dockerfile / requirements.txt     # 运行环境（仅标准库，无 GPU）
 python3 src/reproduce.py
 ```
 
-它检查必需文件与 SKILL.md frontmatter，跑 53 项回归，刷新 `results/run.log` 与
-`results/skill_manifest.json`，全部通过才 exit 0。
+它检查必需文件与 SKILL.md frontmatter，跑 53 项回归，再跑格式门，刷新 `results/run.log`、
+`results/format-check.json` 与 `results/skill_manifest.json`，全部通过才 exit 0。
+
+格式门可以单独跑：
+
+```bash
+python3 src/format_check.py
+```
+
+覆盖 8 项：JSON 可解析、`resources.yaml` 结构、SKILL frontmatter、Markdown 相对链接可达、
+安装包体积（≤50 文件 / 单文件 ≤500 KB / 总量 ≤2 MB / 无符号链接）、`arm_manifest` 引用路径存在、
+`trace.jsonl` 逐行 JSON 与 `step_order` 递增、文本编码（无 BOM、无 NUL、UTF-8 可解）。
 
 **完整调用**：
 

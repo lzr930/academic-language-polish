@@ -15,6 +15,7 @@ scripts/assemble.py                        ok
 scripts/selfcheck.py                       ok
 assets/glossary-seed.json                  ok
 tests/run_tests.py                         ok
+src/format_check.py                        ok
 SKILL.md frontmatter: checked
 running regression suite ...
 == synthetic fixtures ==
@@ -79,5 +80,17 @@ running regression suite ...
 53 checks, 0 failed
 ALL CHECKS PASSED
 test exit code: 0
+running format gate ...
+  json-parse               ok
+  yaml-shape               ok
+      - pyyaml absent: structural check only (not a failure)
+  skill-frontmatter        ok
+  markdown-links           ok
+  install-package-size     ok
+  arm-manifest-paths       ok
+  trace-format             ok
+  text-hygiene             ok
+  FORMAT RESULT: PASS
+format gate exit code: 0
 RESULT: PASS
-manifest: results/skill_manifest.json (53 files, 275522 bytes)
+manifest: results/skill_manifest.json (54 files, 285967 bytes)

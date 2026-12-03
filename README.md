@@ -62,6 +62,29 @@ tests/
   README.md
 ```
 
+### ARM 交付骨架
+
+仓库按 ARM Skill 包约定组织，除上面的 Skill 本体外还包含：
+
+```
+arm_manifest.json                 # 入口、依赖、产物、trace 指针（entrypoint=src/reproduce.py）
+characterization.json             # 能力边界：scope / inputs / outputs / failure modes
+src/reproduce.py                  # 唯一入口：校验包结构 + 跑回归，全部通过才 exit 0
+results/run.log                   # 上一次 src/reproduce.py 的输出
+results/skill_manifest.json       # 机器可读的文件清单与规模
+trace/trace.jsonl                 # 编写与验证过程的可追溯记录
+Dockerfile / requirements.txt     # 运行环境（仅标准库，无 GPU）
+skills/                           # 可安装副本（与根目录 Skill 同内容）
+```
+
+一键校验：
+
+```bash
+python3 src/reproduce.py     # 结构检查 + 53 项回归；PASS 才 exit 0
+```
+
+`skills/` 与根目录内容一致，安装到 `/skills/weekly-skill` 时用任意一份都可以。
+
 ## 快速开始
 
 ```bash

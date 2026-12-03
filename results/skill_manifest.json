@@ -1,0 +1,226 @@
+{
+  "skill": "academic-language-polish",
+  "version": "2.1.0",
+  "challenge_id": "product-arena-02-7051d92d",
+  "entrypoint": "src/reproduce.py",
+  "install_root": ".",
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 2347
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 82
+    },
+    {
+      "path": "README.md",
+      "bytes": 7867
+    },
+    {
+      "path": "SKILL.md",
+      "bytes": 14066
+    },
+    {
+      "path": "SUBMISSION.md",
+      "bytes": 850
+    },
+    {
+      "path": "arm_manifest.json",
+      "bytes": 1982
+    },
+    {
+      "path": "characterization.json",
+      "bytes": 2172
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 66
+    },
+    {
+      "path": "assets/glossary-seed.json",
+      "bytes": 6227
+    },
+    {
+      "path": "assets/style-rules.json",
+      "bytes": 5518
+    },
+    {
+      "path": "examples/before-after.md",
+      "bytes": 5683
+    },
+    {
+      "path": "examples/minimal-call.md",
+      "bytes": 1847
+    },
+    {
+      "path": "examples/demo-case/case.json",
+      "bytes": 851
+    },
+    {
+      "path": "examples/demo-case/edits.jsonl",
+      "bytes": 1034
+    },
+    {
+      "path": "examples/demo-case/expected-result.json",
+      "bytes": 4531
+    },
+    {
+      "path": "examples/demo-case/task.md",
+      "bytes": 192
+    },
+    {
+      "path": "references/case-intake.md",
+      "bytes": 5461
+    },
+    {
+      "path": "references/hedge-strength.md",
+      "bytes": 7792
+    },
+    {
+      "path": "references/minimal-edit-policy.md",
+      "bytes": 4775
+    },
+    {
+      "path": "references/output-contract.md",
+      "bytes": 6755
+    },
+    {
+      "path": "references/quality-rubric.md",
+      "bytes": 6398
+    },
+    {
+      "path": "references/register-guide.md",
+      "bytes": 6429
+    },
+    {
+      "path": "references/terminology-governance.md",
+      "bytes": 5291
+    },
+    {
+      "path": "references/translationese-catalog.md",
+      "bytes": 5964
+    },
+    {
+      "path": "references/workflow.md",
+      "bytes": 9526
+    },
+    {
+      "path": "scripts/assemble.py",
+      "bytes": 19115
+    },
+    {
+      "path": "scripts/audit.py",
+      "bytes": 20745
+    },
+    {
+      "path": "scripts/intake.py",
+      "bytes": 15712
+    },
+    {
+      "path": "scripts/merge_edits.py",
+      "bytes": 3445
+    },
+    {
+      "path": "scripts/polishlib.py",
+      "bytes": 34996
+    },
+    {
+      "path": "scripts/review.py",
+      "bytes": 6576
+    },
+    {
+      "path": "scripts/seed_edits.py",
+      "bytes": 1802
+    },
+    {
+      "path": "scripts/selfcheck.py",
+      "bytes": 7527
+    },
+    {
+      "path": "src/reproduce.py",
+      "bytes": 4884
+    },
+    {
+      "path": "tests/README.md",
+      "bytes": 3529
+    },
+    {
+      "path": "tests/compare_conditions.py",
+      "bytes": 5763
+    },
+    {
+      "path": "tests/comparison.json",
+      "bytes": 1660
+    },
+    {
+      "path": "tests/comparison.md",
+      "bytes": 1062
+    },
+    {
+      "path": "tests/run_tests.py",
+      "bytes": 18067
+    },
+    {
+      "path": "tests/fixtures/case-a-abstract/case.json",
+      "bytes": 1379
+    },
+    {
+      "path": "tests/fixtures/case-a-abstract/good.edits.jsonl",
+      "bytes": 2028
+    },
+    {
+      "path": "tests/fixtures/case-a-abstract/good.terms.json",
+      "bytes": 363
+    },
+    {
+      "path": "tests/fixtures/case-a-abstract/task.md",
+      "bytes": 183
+    },
+    {
+      "path": "tests/fixtures/case-b-terminology/case.json",
+      "bytes": 1089
+    },
+    {
+      "path": "tests/fixtures/case-b-terminology/good.edits.jsonl",
+      "bytes": 2242
+    },
+    {
+      "path": "tests/fixtures/case-b-terminology/good.terms.json",
+      "bytes": 1360
+    },
+    {
+      "path": "tests/fixtures/case-b-terminology/task.md",
+      "bytes": 242
+    },
+    {
+      "path": "tests/fixtures/case-c-translationese/case.json",
+      "bytes": 1104
+    },
+    {
+      "path": "tests/fixtures/case-c-translationese/good.edits.jsonl",
+      "bytes": 1371
+    },
+    {
+      "path": "tests/fixtures/case-c-translationese/good.terms.json",
+      "bytes": 938
+    },
+    {
+      "path": "tests/fixtures/case-c-translationese/task.md",
+      "bytes": 292
+    }
+  ],
+  "counts": {
+    "files": 51,
+    "references": 9,
+    "scripts": 8,
+    "tests": 17,
+    "bytes": 271180
+  },
+  "validation": {
+    "command": "python3 src/reproduce.py",
+    "result": "PASS",
+    "checks": "53"
+  },
+  "notes": "SKILL.md is the entry point and carries the result.json contract; references/ holds the rules (hedge strength, terminology, register, translationese); scripts/ are stdlib-only; tests/ is the regression suite behind the PASS above."
+}

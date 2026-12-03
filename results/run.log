@@ -76,3 +76,4 @@ running regression suite ...
 ALL CHECKS PASSED
 test exit code: 0
 RESULT: PASS
+manifest: results/skill_manifest.json (51 files, 271180 bytes)

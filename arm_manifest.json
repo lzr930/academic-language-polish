@@ -47,6 +47,12 @@
         "path": "results/run.log",
         "type": "log",
         "format": "txt"
+      },
+      {
+        "id": "skill-manifest",
+        "path": "results/skill_manifest.json",
+        "type": "data",
+        "format": "json"
       }
     ]
   },

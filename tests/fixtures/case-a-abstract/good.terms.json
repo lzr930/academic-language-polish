@@ -1,0 +1,15 @@
+{
+  "terms": [
+    {
+      "term": "Intermittent fasting (IF)",
+      "final": "Intermittent fasting (IF)",
+      "en": "Intermittent fasting (IF)",
+      "zh": "间歇性禁食",
+      "first_at": "p2s1",
+      "variants": ["IF diet", "intermittent fasting diet"],
+      "unified": true,
+      "abbr": "IF",
+      "expansion": "Intermittent fasting"
+    }
+  ]
+}

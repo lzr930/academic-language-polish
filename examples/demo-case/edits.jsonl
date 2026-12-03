@@ -1,0 +1,5 @@
+{"id":"p1s1","revised":"Background: Recent studies suggest that cold exposure may improve sleep quality in healthy adults.","type":"grammar","reason":"主谓一致：studies 为复数，suggests 改为 suggest；may 保留。"}
+{"id":"p1s2","revised":"We enrolled 24 participants (age 20-35 years) and measured sleep efficiency (%) over 14 nights.","type":"no-change","reason":"句子无语言缺陷，24、20-35、14 原样保留。"}
+{"id":"p1s3","revised":"The intervention group showed an increase of 3.1 percentage points (95% CI 0.4-5.8, p = 0.04) [7].","type":"no-change","reason":"数值、置信区间、p 值与引用均需原样保留。"}
+{"id":"p1s4","revised":"These findings may indicate that cold exposure is associated with better sleep, although the small sample limits generalization.","type":"no-change","reason":"may indicate 与 associated with 的限定强度必须保留，未改为因果。"}
+{"id":"p1s5","revised":"Larger trials are needed.","type":"no-change","reason":"句子无缺陷，保留原句。"}

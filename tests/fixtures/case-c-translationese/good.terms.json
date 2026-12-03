@@ -1,0 +1,8 @@
+{
+  "terms": [
+    {"term": "interface passivation strategy", "final": "interface passivation strategy", "en": "interface passivation strategy", "zh": "界面钝化策略", "first_at": "p1s1", "variants": ["interface passivation method"], "unified": true},
+    {"term": "energy conversion efficiency", "final": "energy conversion efficiency", "en": "energy conversion efficiency", "zh": "能量转换效率", "first_at": "p1s1", "variants": ["energy conversion rate"], "unified": true},
+    {"term": "photovoltaic devices", "final": "photovoltaic devices", "en": "photovoltaic devices", "zh": "光伏器件", "first_at": "p1s1", "variants": ["photovoltaic device", "PV devices"], "unified": true},
+    {"term": "high-efficiency solar cells", "final": "high-efficiency solar cells", "en": "high-efficiency solar cells", "zh": "高效太阳能电池", "first_at": "p1s4", "variants": ["high efficiency solar cells"], "unified": true}
+  ]
+}

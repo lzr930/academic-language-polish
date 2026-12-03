@@ -36,6 +36,11 @@ REQUIRED = [
     "assets/glossary-seed.json",
     "tests/run_tests.py",
     "src/format_check.py",
+    "src/arm_validate.py",
+    "src/package_bundle.py",
+    "schemas/arm-manifest-v1.json",
+    "schemas/characterization-v1.json",
+    "schemas/trace-step-v1.json",
 ]
 
 

@@ -14,57 +14,57 @@
   "execution": {
     "log_path": "results/run.log",
     "exit_code": 0,
-    "ran_at": "2026-12-03T07:30:00Z",
-    "wall_time_s": 12000,
+    "ran_at": "2026-12-03T16:08:32Z",
+    "wall_time_s": 600,
     "ran_by": "agent:deepseek-harness/deepseek-flash",
     "artifacts": [
       {
         "id": "skill",
         "path": "SKILL.md",
         "type": "data",
-        "format": "txt"
+        "format": "txt",
+        "checksum_sha256": "8bb9384280435ed94cc00a78acac88737563b0c6052de53466eb92461665f1a6"
       },
       {
         "id": "skill-package",
         "path": "skills/SKILL.md",
         "type": "data",
-        "format": "txt"
-      },
-      {
-        "id": "test-report",
-        "path": "tests/comparison.md",
-        "type": "data",
-        "format": "txt"
-      },
-      {
-        "id": "audit-report",
-        "path": "tests/comparison.json",
-        "type": "data",
-        "format": "json"
+        "format": "txt",
+        "checksum_sha256": "8bb9384280435ed94cc00a78acac88737563b0c6052de53466eb92461665f1a6"
       },
       {
         "id": "validation-log",
         "path": "results/run.log",
         "type": "log",
-        "format": "txt"
-      },
-      {
-        "id": "skill-manifest",
-        "path": "results/skill_manifest.json",
-        "type": "data",
-        "format": "json"
+        "format": "txt",
+        "checksum_sha256": "5ee26e27c1f26c74e2206944270a714122859f585dae28e1ab76799e08311066"
       },
       {
         "id": "format-report",
         "path": "results/format-check.json",
         "type": "data",
-        "format": "json"
+        "format": "json",
+        "checksum_sha256": "3322fcd0323918e28d2da130465f9e303d4442f1f2101a74fc15356fbced044e"
+      },
+      {
+        "id": "skill-manifest",
+        "path": "results/skill_manifest.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "383e708e55bbcd1cc65a1ca2e2f1606a7dda0fbb4bc50e96d80e33dbb00d9f4e"
+      },
+      {
+        "id": "arm-validation",
+        "path": "results/arm-validation.json",
+        "type": "data",
+        "format": "json",
+        "checksum_sha256": "fe957ebd4de21fb843b6f4acd54bce54fb0d23c76efbc188cce9d2d10d115388"
       }
     ]
   },
   "expected_outputs": [
     {
-      "name": "skill",
+      "name": "skill-package",
       "type": "data",
       "produced_by": [
         "skill",
@@ -76,11 +76,28 @@
       "name": "self-test",
       "type": "log",
       "produced_by": [
-        "test-report",
         "validation-log"
       ],
       "comparison_method": "exact_match",
       "expected_value": "53 checks, 0 failed"
+    },
+    {
+      "name": "format-gate",
+      "type": "data",
+      "produced_by": [
+        "format-report"
+      ],
+      "comparison_method": "exact_match",
+      "expected_value": "PASS"
+    },
+    {
+      "name": "arm-schema",
+      "type": "data",
+      "produced_by": [
+        "arm-validation"
+      ],
+      "comparison_method": "exact_match",
+      "expected_value": "PASS"
     }
   ],
   "characterization": {

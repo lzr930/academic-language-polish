@@ -19,7 +19,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 9312
+      "bytes": 10388
     },
     {
       "path": "SKILL.md",
@@ -31,11 +31,11 @@
     },
     {
       "path": "arm_manifest.json",
-      "bytes": 2269
+      "bytes": 3083
     },
     {
       "path": "characterization.json",
-      "bytes": 2172
+      "bytes": 4781
     },
     {
       "path": "requirements.txt",
@@ -114,6 +114,18 @@
       "bytes": 9526
     },
     {
+      "path": "schemas/arm-manifest-v1.json",
+      "bytes": 10567
+    },
+    {
+      "path": "schemas/characterization-v1.json",
+      "bytes": 4328
+    },
+    {
+      "path": "schemas/trace-step-v1.json",
+      "bytes": 1654
+    },
+    {
       "path": "scripts/assemble.py",
       "bytes": 19115
     },
@@ -146,12 +158,20 @@
       "bytes": 7527
     },
     {
+      "path": "src/arm_validate.py",
+      "bytes": 6233
+    },
+    {
       "path": "src/format_check.py",
       "bytes": 9088
     },
     {
+      "path": "src/package_bundle.py",
+      "bytes": 10806
+    },
+    {
       "path": "src/reproduce.py",
-      "bytes": 5577
+      "bytes": 5743
     },
     {
       "path": "tests/README.md",
@@ -223,11 +243,11 @@
     }
   ],
   "counts": {
-    "files": 54,
+    "files": 59,
     "references": 9,
     "scripts": 8,
     "tests": 17,
-    "bytes": 285967
+    "bytes": 324220
   },
   "validation": {
     "command": "python3 src/reproduce.py",

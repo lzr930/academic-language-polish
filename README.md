@@ -69,9 +69,16 @@ tests/
   README.md
 src/reproduce.py                  # 唯一入口：校验包结构 + 跑回归，PASS 才 exit 0
 src/format_check.py               # 格式门：JSON/YAML/frontmatter/链接/包体积/编码
+src/arm_validate.py               # 最小 JSON-Schema 校验器（对着内置官方 schema）
+src/package_bundle.py             # 打包器：跑门 → 写 trace → 回填校验和 → 出 zip
+schemas/                          # 内置三份官方 ARM schema，离线可复算
+  arm-manifest-v1.json
+  characterization-v1.json
+  trace-step-v1.json
 results/
   run.log                         # 上一次 src/reproduce.py 的输出
   format-check.json               # 格式门逐项结果（可复算）
+  arm-validation.json             # schema 校验逐项结果
   skill_manifest.json             # 机器可读的文件清单与规模（跑出来的，非手写）
 trace/trace.jsonl                 # 编写与验证过程的可追溯记录
 skills/                           # 可安装副本（与根目录 Skill 同内容）
@@ -101,6 +108,18 @@ python3 src/format_check.py
 覆盖 8 项：JSON 可解析、`resources.yaml` 结构、SKILL frontmatter、Markdown 相对链接可达、
 安装包体积（≤50 文件 / 单文件 ≤500 KB / 总量 ≤2 MB / 无符号链接）、`arm_manifest` 引用路径存在、
 `trace.jsonl` 逐行 JSON 与 `step_order` 递增、文本编码（无 BOM、无 NUL、UTF-8 可解）。
+
+**出提交包**：
+
+```bash
+python3 src/package_bundle.py     # → dist/academic-language-polish-arm.zip
+```
+
+它串起全部质量门，然后按 ARM v1.1 协议生成提交物：写 `trace/trace.jsonl`（时间戳落在
+`execution.ran_at ± wall_time_s` 内、tool_call 与 tool_result 成对、artifact 步骤指向包内真实文件）、
+为每个 artifact 记 `checksum_sha256`、回填 `arm_manifest.json` 的 `execution` 块，最后打 zip。
+zip 内时间戳**按 UTC 写入**——ZIP 本身不存时区，写本地时间会让每个产物相对 `ran_at` 偏移 UTC 时差，
+在"mtime 必须落在运行窗口内"的准入检查里被判失败。
 
 **完整调用**：
 

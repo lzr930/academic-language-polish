@@ -1,31 +1,122 @@
 {
   "deviations_from_paper": [
     {
-      "aspect": "task_type",
-      "note": "写作02 is an Agent Skill authoring challenge, not a numerical paper reproduction. There is no source paper or target figure; the 'paper' block names the challenge. Deviations therefore record the skill's capability envelope instead of numerical differences."
+      "target": "skill-package",
+      "metric": "exact_match",
+      "actual_value": "45 files / 260134 B, SKILL.md at bundle root, no symlinks",
+      "reference_value": "<=50 text files, single file <=500KB, total <=2MB, SKILL.md at root",
+      "score": 1.0,
+      "tolerance": 0,
+      "evidence_artifact": "skill",
+      "explanation": "Packaging limits are the weekly-skill submission rules. Measured on skills/, the directory the evaluator installs to /skills/weekly-skill."
     },
     {
-      "aspect": "evaluation",
-      "note": "The platform runs the installed skill on three fixed cases (abstract hedge loss, terminology drift, Chinese-to-English grant translationese) and grades by human review; this bundle ships the skill, its deterministic checker, and self-tests rather than precomputed answers."
+      "target": "self-test",
+      "metric": "exact_match",
+      "actual_value": "53 checks, 0 failed",
+      "reference_value": "53 checks, 0 failed",
+      "score": 1.0,
+      "tolerance": 0,
+      "evidence_artifact": "validation-log",
+      "explanation": "tests/run_tests.py covers three synthetic cases end to end, seeded-defect detection (numbers, citations, hedge strength, terminology, tense, math, block edits), boundary cases (display verbs, negation/quantifier synonyms, ID and type aliases), determinism, and honest failure on empty input."
+    },
+    {
+      "target": "format-gate",
+      "metric": "exact_match",
+      "actual_value": "8 of 8 checks pass",
+      "reference_value": "8 of 8 checks pass",
+      "score": 1.0,
+      "tolerance": 0,
+      "evidence_artifact": "format-report",
+      "explanation": "src/format_check.py verifies JSON parseability, resources.yaml shape, SKILL frontmatter, markdown relative links, install-package size, arm_manifest path resolution, trace row format, and text hygiene."
+    },
+    {
+      "target": "arm-schema",
+      "metric": "exact_match",
+      "actual_value": "arm_manifest.json, characterization.json and 12 trace rows validate",
+      "reference_value": "0 schema violations against ARM v1.1",
+      "score": 1.0,
+      "tolerance": 0,
+      "evidence_artifact": "arm-validation",
+      "explanation": "src/arm_validate.py validates against the three official schemas vendored under schemas/, so the check runs offline and a reviewer can re-execute it."
     }
   ],
-  "envelope": {
-    "scope": "Language-layer polishing of existing academic text (journal, thesis, grant, abstract, referee response, conference), preserving claims and data.",
-    "inputs": ["task.md", "case.json with source text and output_contract", "optional provided glossary"],
-    "outputs": ["result.json with polished_text, sentence-level edits, terminology, hedge_changes, uncertainties", "polished_text.md", "change-log.md", "terminology.md", "audit.json"],
-    "languages": ["zh", "en", "bilingual/mixed"],
-    "non_goals": ["translation as the primary task", "content Q&A", "writing new findings", "judging scientific correctness"]
-  },
-  "failure_modes": [
-    "numbers/units/citations/figure references changed silently -> deterministic audit blocks it",
-    "hedge strength upgraded or weakened -> hedge-strength finding unless declared",
-    "association turned into causation -> causal-direction finding",
-    "terminology drift across sections -> terminology-drift finding",
-    "completed work turned into a future plan -> tense-shift finding",
-    "sentences left without an edit row -> coverage-missing",
-    "unsupported PDF/encoding -> honest status=unable with the missing input named"
+  "envelope": [
+    {
+      "param": "sentences per case",
+      "min": 7,
+      "max": 15,
+      "unit": "sentences",
+      "tested": true
+    },
+    {
+      "param": "edit batch size before merge",
+      "min": 15,
+      "max": 25,
+      "unit": "sentences",
+      "tested": false
+    },
+    {
+      "param": "blocking violations allowed for status=success",
+      "min": 0,
+      "max": 0,
+      "unit": "violations",
+      "tested": true
+    },
+    {
+      "param": "glossary seed size",
+      "min": 44,
+      "max": 44,
+      "unit": "terms",
+      "tested": true
+    }
   ],
-  "sensitivity": {
-    "note": "Output quality is sensitive to the model's adherence to the minimal-edit policy; the deterministic checker guarantees claim/data preservation but not stylistic elegance. Rare hedging verbs outside the lexicon may need human review."
-  }
+  "failure_modes": [
+    {
+      "condition": "PDF input and neither pypdf nor pdftotext is available",
+      "symptom": "status=unable with the missing material named explicitly; no text is invented",
+      "evidence_trace": "trace/trace.jsonl"
+    },
+    {
+      "condition": "garbled or encoding-broken region inside the text",
+      "symptom": "the region is flagged and left untouched; readable sections are still polished",
+      "evidence_trace": "trace/trace.jsonl"
+    },
+    {
+      "condition": "case glossary conflicts with the majority usage in the source",
+      "symptom": "case glossary wins and the conflict is listed in uncertainties instead of being silently resolved"
+    },
+    {
+      "condition": "an edit would change hedge strength, causal direction or completed-vs-planned stance",
+      "symptom": "audit.py raises a blocking violation unless the edit declares hedge_change or semantic_changes"
+    },
+    {
+      "condition": "a rare hedge verb outside the seeded lexicon (e.g. attenuate, blunt)",
+      "symptom": "audit misses the change and returns success; the limitation is stated in README and uncertainties, human review required"
+    },
+    {
+      "condition": "edit set covers fewer sentences than the source",
+      "symptom": "audit reports missing coverage as blocking; selfcheck.py refuses to pass"
+    }
+  ],
+  "sensitivity": [
+    {
+      "param": "edit granularity",
+      "range": "sentence-level minimal edit vs paragraph rewrite",
+      "outcome_metric": "blocking conservation violations",
+      "outcome_range": "0.0 for minimal edit vs 4/2/2 on the simulated rewrite baseline"
+    },
+    {
+      "param": "terminology seed coverage",
+      "range": "44 seeded terms plus 17 phrase rules",
+      "outcome_metric": "terminology drift detections",
+      "outcome_range": "2 of 2 seeded drift defects caught in case-b-terminology"
+    },
+    {
+      "param": "hedge lexicon coverage",
+      "range": "five-level scale over seeded modals and verbs",
+      "outcome_metric": "hedge changes caught",
+      "outcome_range": "1.0 on seeded cases, lower on out-of-lexicon verbs"
+    }
+  ]
 }

@@ -3,7 +3,7 @@
   "checks": [
     {
       "check": "json-parse",
-      "files": 26,
+      "files": 30,
       "ok": true,
       "problems": []
     },
@@ -51,7 +51,7 @@
     },
     {
       "check": "trace-format",
-      "rows": 26,
+      "rows": 17,
       "ok": true,
       "problems": []
     },

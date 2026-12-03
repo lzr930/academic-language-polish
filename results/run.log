@@ -16,6 +16,11 @@ scripts/selfcheck.py                       ok
 assets/glossary-seed.json                  ok
 tests/run_tests.py                         ok
 src/format_check.py                        ok
+src/arm_validate.py                        ok
+src/package_bundle.py                      ok
+schemas/arm-manifest-v1.json               ok
+schemas/characterization-v1.json           ok
+schemas/trace-step-v1.json                 ok
 SKILL.md frontmatter: checked
 running regression suite ...
 == synthetic fixtures ==
@@ -93,4 +98,4 @@ running format gate ...
   FORMAT RESULT: PASS
 format gate exit code: 0
 RESULT: PASS
-manifest: results/skill_manifest.json (54 files, 285967 bytes)
+manifest: results/skill_manifest.json (59 files, 324220 bytes)

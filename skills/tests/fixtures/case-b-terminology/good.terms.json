@@ -1,0 +1,11 @@
+{
+  "terms": [
+    {"term": "卷积神经网络", "final": "卷积神经网络", "en": "convolutional neural network (CNN)", "zh": "卷积神经网络", "first_at": "p2s3", "variants": ["卷积网", "CNN模型"], "unified": true, "note": "正文统一为全称；如需缩写，首现写“卷积神经网络（CNN）”。"},
+    {"term": "注意力机制", "final": "注意力机制", "en": "attention mechanism", "zh": "注意力机制", "first_at": "p2s3", "variants": ["注意力模型", "注意力机理"], "unified": true},
+    {"term": "强化学习", "final": "强化学习", "en": "reinforcement learning (RL)", "zh": "强化学习", "first_at": "p6s2", "variants": ["增强学习"], "unified": true},
+    {"term": "训练集", "final": "训练集", "en": "training set", "zh": "训练集", "first_at": "p4s1", "variants": ["训练数据集"], "unified": true},
+    {"term": "验证集", "final": "验证集", "en": "validation set", "zh": "验证集", "first_at": "p4s1", "variants": ["验证数据集"], "unified": true},
+    {"term": "测试集", "final": "测试集", "en": "test set", "zh": "测试集", "first_at": "p6s1", "variants": ["测试数据集"], "unified": true},
+    {"term": "Dice 系数", "final": "Dice 系数", "en": "Dice coefficient", "zh": "Dice 系数", "first_at": "p6s1", "variants": ["Dice系数"], "unified": true}
+  ]
+}

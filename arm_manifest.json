@@ -1,0 +1,90 @@
+{
+  "arm_version": "1.1",
+  "paper": {
+    "title": "写作02｜学术语言润色 (product-arena-02-7051d92d)",
+    "challenge_id": "product-arena-02-7051d92d"
+  },
+  "entrypoint": "src/reproduce.py",
+  "environment": {
+    "dependencies": "requirements.txt",
+    "python_version": "3.12",
+    "gpu_required": false,
+    "estimated_runtime_minutes": 1
+  },
+  "execution": {
+    "log_path": "results/run.log",
+    "exit_code": 0,
+    "ran_at": "2026-12-03T07:30:00Z",
+    "wall_time_s": 12000,
+    "ran_by": "agent:deepseek-harness/deepseek-flash",
+    "artifacts": [
+      {
+        "id": "skill",
+        "path": "SKILL.md",
+        "type": "data",
+        "format": "txt"
+      },
+      {
+        "id": "skill-package",
+        "path": "skills/SKILL.md",
+        "type": "data",
+        "format": "txt"
+      },
+      {
+        "id": "test-report",
+        "path": "tests/comparison.md",
+        "type": "data",
+        "format": "txt"
+      },
+      {
+        "id": "audit-report",
+        "path": "tests/comparison.json",
+        "type": "data",
+        "format": "json"
+      },
+      {
+        "id": "validation-log",
+        "path": "results/run.log",
+        "type": "log",
+        "format": "txt"
+      }
+    ]
+  },
+  "expected_outputs": [
+    {
+      "name": "skill",
+      "type": "data",
+      "produced_by": [
+        "skill",
+        "skill-package"
+      ],
+      "comparison_method": "custom"
+    },
+    {
+      "name": "self-test",
+      "type": "log",
+      "produced_by": [
+        "test-report",
+        "validation-log"
+      ],
+      "comparison_method": "exact_match",
+      "expected_value": "53 checks, 0 failed"
+    }
+  ],
+  "characterization": {
+    "path": "characterization.json"
+  },
+  "trace": "trace/trace.jsonl",
+  "skills_used": [
+    {
+      "skill_id": "academic-language-polish",
+      "version": "2.1.0"
+    }
+  ],
+  "agents_used": [
+    {
+      "agent_id": "deepseek-harness/deepseek-flash",
+      "role": "authoring, validation"
+    }
+  ]
+}

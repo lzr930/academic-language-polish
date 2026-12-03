@@ -1,0 +1,78 @@
+skill package validation
+root=C:\Users\lizongrui\Documents\deepseek-harness\default-workspace\deliverable\arm
+SKILL.md                                   ok
+README.md                                  ok
+references/workflow.md                     ok
+references/hedge-strength.md               ok
+references/terminology-governance.md       ok
+scripts/intake.py                          ok
+scripts/audit.py                           ok
+scripts/assemble.py                        ok
+scripts/selfcheck.py                       ok
+assets/glossary-seed.json                  ok
+tests/run_tests.py                         ok
+SKILL.md frontmatter: checked
+running regression suite ...
+== synthetic fixtures ==
+[PASS] intake:case-a-abstract
+[PASS] audit-clean:case-a-abstract
+[PASS] assemble:case-a-abstract
+[PASS] status:case-a-abstract
+[PASS] selfcheck:case-a-abstract
+[PASS] contract:case-a-abstract
+[PASS] intake:case-b-terminology
+[PASS] audit-clean:case-b-terminology
+[PASS] assemble:case-b-terminology
+[PASS] status:case-b-terminology
+[PASS] selfcheck:case-b-terminology
+[PASS] contract:case-b-terminology
+[PASS] intake:case-c-translationese
+[PASS] audit-clean:case-c-translationese
+[PASS] assemble:case-c-translationese
+[PASS] status:case-c-translationese
+[PASS] selfcheck:case-c-translationese
+[PASS] contract:case-c-translationese
+== adversarial seeded defects ==
+[PASS] mutate-a
+[PASS] catch:number
+[PASS] catch:citation
+[PASS] catch:hedge
+[PASS] mutate-b
+[PASS] catch:terminology
+[PASS] mutate-c-hedge
+[PASS] catch:hedge-upgrade
+[PASS] mutate-c-tense
+[PASS] catch:tense
+[PASS] declared:hedge-accepted
+[PASS] intake:math
+[PASS] math:block-detected
+[PASS] catch:math
+[PASS] catch:block
+== edge cases ==
+[PASS] edge:presentational-verb
+[PASS] edge:negation-synonym
+[PASS] edge:quantifier-synonym
+[PASS] edge:id-normalise
+[PASS] edge:term-boundary
+[PASS] edge:type-alias
+[PASS] edge:intake
+[PASS] edge:no-hedge-false-positive
+[PASS] edge:style-not-fixed
+[PASS] edge:edits-json-fallback
+[PASS] edge:id-in-result
+[PASS] edge:polarity-reversal
+[PASS] edge:polarity-declared
+[PASS] edge:alias-keys
+[PASS] edge:zh-contract
+== determinism ==
+[PASS] determinism:run0
+[PASS] determinism:run1
+[PASS] determinism:sentences
+[PASS] seed_edits:rows
+== honest failure ==
+[PASS] empty:exit2
+
+53 checks, 0 failed
+ALL CHECKS PASSED
+test exit code: 0
+RESULT: PASS

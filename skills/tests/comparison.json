@@ -1,0 +1,74 @@
+{
+  "note": "Simulated fluent baseline (seeded failure modes), not a model run. Both conditions use the same checker and the same synthetic text.",
+  "results": [
+    {
+      "fixture": "case-a-abstract",
+      "skill": {
+        "blocking": 0,
+        "warnings": 0,
+        "by_type": {},
+        "coverage": 9
+      },
+      "baseline": {
+        "blocking": 4,
+        "warnings": 0,
+        "by_type": {
+          "causal-direction": 1,
+          "citation-changed": 1,
+          "hedge-strength": 1,
+          "number-changed": 1
+        },
+        "coverage": 9
+      },
+      "seed_failures": [
+        "hedge upgrade + causal claim + citation drift",
+        "number normalisation without note",
+        "association -> causation"
+      ]
+    },
+    {
+      "fixture": "case-b-terminology",
+      "skill": {
+        "blocking": 0,
+        "warnings": 0,
+        "by_type": {},
+        "coverage": 14
+      },
+      "baseline": {
+        "blocking": 2,
+        "warnings": 0,
+        "by_type": {
+          "terminology-drift": 2,
+          "type-mismatch": 2
+        },
+        "coverage": 14
+      },
+      "seed_failures": [
+        "terminology drift",
+        "terminology drift"
+      ]
+    },
+    {
+      "fixture": "case-c-translationese",
+      "skill": {
+        "blocking": 0,
+        "warnings": 0,
+        "by_type": {},
+        "coverage": 5
+      },
+      "baseline": {
+        "blocking": 2,
+        "warnings": 0,
+        "by_type": {
+          "hedge-strength": 1,
+          "tense-shift": 1
+        },
+        "coverage": 5
+      },
+      "seed_failures": [
+        "completed -> future",
+        "hedge upgrade"
+      ]
+    }
+  ]
+}

@@ -14,8 +14,12 @@
       "bytes": 82
     },
     {
+      "path": "GITHUB_URL.txt",
+      "bytes": 60
+    },
+    {
       "path": "README.md",
-      "bytes": 7867
+      "bytes": 8680
     },
     {
       "path": "SKILL.md",
@@ -27,7 +31,7 @@
     },
     {
       "path": "arm_manifest.json",
-      "bytes": 1982
+      "bytes": 2127
     },
     {
       "path": "characterization.json",
@@ -44,6 +48,10 @@
     {
       "path": "assets/style-rules.json",
       "bytes": 5518
+    },
+    {
+      "path": "environment/resources.yaml",
+      "bytes": 3214
     },
     {
       "path": "examples/before-after.md",
@@ -139,7 +147,7 @@
     },
     {
       "path": "src/reproduce.py",
-      "bytes": 4884
+      "bytes": 4994
     },
     {
       "path": "tests/README.md",
@@ -211,11 +219,11 @@
     }
   ],
   "counts": {
-    "files": 51,
+    "files": 53,
     "references": 9,
     "scripts": 8,
     "tests": 17,
-    "bytes": 271180
+    "bytes": 275522
   },
   "validation": {
     "command": "python3 src/reproduce.py",

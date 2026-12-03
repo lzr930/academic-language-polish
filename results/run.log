@@ -2,6 +2,10 @@ skill package validation
 root=C:\Users\lizongrui\Documents\deepseek-harness\default-workspace\deliverable\arm
 SKILL.md                                   ok
 README.md                                  ok
+GITHUB_URL.txt                             ok
+arm_manifest.json                          ok
+characterization.json                      ok
+environment/resources.yaml                 ok
 references/workflow.md                     ok
 references/hedge-strength.md               ok
 references/terminology-governance.md       ok
@@ -76,4 +80,4 @@ running regression suite ...
 ALL CHECKS PASSED
 test exit code: 0
 RESULT: PASS
-manifest: results/skill_manifest.json (51 files, 271180 bytes)
+manifest: results/skill_manifest.json (53 files, 275522 bytes)

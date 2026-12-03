@@ -22,6 +22,10 @@ SKIP_DIRS = {"results", "trace", "skills", ".git", "__pycache__"}
 REQUIRED = [
     "SKILL.md",
     "README.md",
+    "GITHUB_URL.txt",
+    "arm_manifest.json",
+    "characterization.json",
+    "environment/resources.yaml",
     "references/workflow.md",
     "references/hedge-strength.md",
     "references/terminology-governance.md",

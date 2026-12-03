@@ -1,0 +1,83 @@
+# Resource manifest for the weekly-skill evaluation harness.
+# All file paths are relative to this directory (environment/).
+schema: weekly-skill.resources/1
+
+skill:
+  name: weekly-skill
+  version: "2.1.0"
+  entrypoint: ../SKILL.md
+  language: [zh, en]
+
+runtime:
+  python: ">=3.8"
+  # The Skill is deliberately dependency-free: slicing, auditing, assembling and
+  # self-checking all run on the standard library.
+  required: []
+  recommended: []
+  optional:
+    - name: pypdf
+      why: only when the case text arrives as a PDF and no platform extractor is available
+      fallback: pdftotext -> platform PDF tool -> ask the user for text
+    - name: pdftotext
+      package: poppler-utils
+      why: CLI fallback for PDF text extraction
+  system: []
+  network: false
+
+files:
+  - path: ../SKILL.md
+    role: entry point, trigger rules, 8-step workflow, result.json contract
+  - path: ../references/workflow.md
+    role: full workflow, batching, quality gates, manual fallback
+  - path: ../references/minimal-edit-policy.md
+    role: error vs preference, allowed and forbidden edits
+  - path: ../references/hedge-strength.md
+    role: five-level hedge scale and conservation rules
+  - path: ../references/terminology-governance.md
+    role: term extraction, freezing, bilingual mapping, terms.json schema
+  - path: ../references/register-guide.md
+    role: register quick reference for six genres
+  - path: ../references/translationese-catalog.md
+    role: 20+ Chinese-to-English translationese patterns
+  - path: ../references/output-contract.md
+    role: result.json fields, status rules, aliases
+  - path: ../references/case-intake.md
+    role: unknown case.json shapes, encodings, LaTeX/Markdown/PDF
+  - path: ../references/quality-rubric.md
+    role: 100-point self-assessment and baseline-agent failure modes
+  - path: ../scripts/intake.py
+    role: split text, freeze spans, collect terminology candidates
+  - path: ../scripts/seed_edits.py
+    role: emit a full no-change skeleton so no sentence is skipped
+  - path: ../scripts/audit.py
+    role: deterministic conservation audit (blocking / warnings)
+  - path: ../scripts/review.py
+    role: edit-quality review (vacuous reasons, over-editing, missed style)
+  - path: ../scripts/merge_edits.py
+    role: merge batched edits, refuse duplicates and gaps
+  - path: ../scripts/assemble.py
+    role: mechanically assemble polished text and write deliverables
+  - path: ../scripts/selfcheck.py
+    role: pre-delivery consistency gate
+  - path: ../scripts/polishlib.py
+    role: shared library (splitting, spans, hedge levels, lexicons)
+  - path: ../assets/glossary-seed.json
+    role: 44 bilingual terms and 17 phrase substitutions
+  - path: ../assets/style-rules.json
+    role: 18 machine-readable style lint rules
+  - path: ../src/reproduce.py
+    role: bundle validator and regression entrypoint
+  - path: ../tests/run_tests.py
+    role: 53-check regression suite
+
+outputs:
+  - /app/work/intake.json
+  - /app/work/sentences.jsonl
+  - /app/work/terms.json
+  - /app/work/edits.jsonl
+  - /app/output/result.json
+  - /app/output/polished_text.md
+  - /app/output/change-log.md
+  - /app/output/terminology.md
+  - /app/output/changes.diff
+  - /app/output/audit.json
